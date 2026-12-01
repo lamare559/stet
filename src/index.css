@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --stet-surface: #f8f8f6;
+  --stet-surface-elevated: #ffffff;
+  --stet-ink: #141413;
+  --stet-ink-muted: #6b6b66;
+  --stet-hairline: #e2e2dc;
+  --stet-accent-spelling: #c84b31;
+  --stet-accent-grammar: #b7791f;
+  --stet-accent-style: #2b6cb0;
+  --stet-accent-passive: #5f6c7b;
+  --stet-accent-wordiness: #2c7a7b;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--stet-surface);
+  color: var(--stet-ink);
+}
+
+/* TipTap / ProseMirror Swiss-modernist editor styles */
+.stet-prose {
+  outline: none;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  letter-spacing: -0.005em;
+  color: var(--stet-ink);
+}
+
+.stet-prose p.is-editor-empty:first-child::before {
+  color: #9e9e97;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.stet-prose p + p {
+  margin-top: 1.15em;
+}
+
+.stet-prose h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75em;
+}
+
+.stet-prose h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
+}
+
+.stet-prose blockquote {
+  border-left: 2px solid var(--stet-hairline);
+  padding-left: 1rem;
+  color: var(--stet-ink-muted);
+}
+
+/* Subtle inline lint underlines */
+.stet-underline {
+  cursor: pointer;
+  border-radius: 1px;
+  transition: background-color 120ms ease;
+}
+
+.stet-underline--spelling {
+  text-decoration: underline;
+  text-decoration-color: var(--stet-accent-spelling);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.stet-underline--spelling:hover {
+  background-color: rgba(200, 75, 49, 0.08);
+}
+
+.stet-underline--grammar {
+  text-decoration: underline;
+  text-decoration-color: var(--stet-accent-grammar);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.stet-underline--grammar:hover {
+  background-color: rgba(183, 121, 31, 0.08);
+}
+
+.stet-underline--style,
+.stet-underline--passive,
+.stet-underline--wordiness {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--stet-accent-wordiness);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.stet-underline--style:hover,
+.stet-underline--passive:hover,
+.stet-underline--wordiness:hover {
+  background-color: rgba(44, 122, 123, 0.08);
+}
